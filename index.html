@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>污水处理累计量记录</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="icon-save" viewBox="0 0 24 24">
+        <path d="M5 3h12l2 2v16H5z" />
+        <path d="M8 3v6h8V3M8 21v-7h8v7" />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="m16 16 5 5" />
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M12 3v12" />
+        <path d="m7 10 5 5 5-5" />
+        <path d="M5 21h14" />
+      </symbol>
+      <symbol id="icon-upload" viewBox="0 0 24 24">
+        <path d="M12 21V9" />
+        <path d="m7 14 5-5 5 5" />
+        <path d="M5 3h14" />
+      </symbol>
+      <symbol id="icon-refresh" viewBox="0 0 24 24">
+        <path d="M20 7v6h-6" />
+        <path d="M4 17v-6h6" />
+        <path d="M20 13a8 8 0 0 1-14 5" />
+        <path d="M4 11a8 8 0 0 1 14-5" />
+      </symbol>
+      <symbol id="icon-warning" viewBox="0 0 24 24">
+        <path d="M12 3 22 20H2z" />
+        <path d="M12 9v5" />
+        <path d="M12 17h.01" />
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="brand-mark">水</div>
+          <div>
+            <h1>污水处理累计量记录</h1>
+            <p id="app-subtitle">离线本地数据 · 正在初始化</p>
+          </div>
+        </div>
+        <div class="status-strip" id="status-strip"></div>
+      </header>
+
+      <section class="kpi-grid" id="kpi-grid" aria-label="关键指标"></section>
+
+      <nav class="tabs" aria-label="主导航">
+        <button class="tab-button active" type="button" data-tab="entry">班次录入</button>
+        <button class="tab-button" type="button" data-tab="query">数据查询</button>
+        <button class="tab-button" type="button" data-tab="daily">日汇总/趋势</button>
+        <button class="tab-button" type="button" data-tab="manage">数据管理</button>
+      </nav>
+
+      <main>
+        <section class="view active" id="view-entry"></section>
+        <section class="view" id="view-query"></section>
+        <section class="view" id="view-daily"></section>
+        <section class="view" id="view-manage"></section>
+      </main>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+    <script src="seed-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
